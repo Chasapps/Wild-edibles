@@ -53,3 +53,9 @@ h2{margin:6px 0 4px}
 @media (max-width: 900px){
   body{grid-template-columns:1fr;grid-template-rows:56px auto 1fr;grid-template-areas:'appbar' 'filters' 'map'}
 }
+
+/* --- FIX: allow header menu to open above the Leaflet map --- */
+.actions .menu { position: relative; z-index: 1001; }
+.actions .menu-panel { pointer-events: auto; z-index: 1002; }
+.leaflet-container { z-index: 0 !important; } /* keep map below header UI */
+

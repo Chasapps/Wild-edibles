@@ -15,6 +15,16 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 map.setView([-33.8688, 151.2093], 12);
 
+// --- FIX: prevent Leaflet map from blocking taps on the header/menu ---
+try {
+  const appbarEl = document.querySelector('.appbar');
+  if (appbarEl) {
+    L.DomEvent.disableClickPropagation(appbarEl);
+    L.DomEvent.disableScrollPropagation(appbarEl);
+  }
+} catch (_) {}
+
+
 let clusterLayer = L.markerClusterGroup({ maxClusterRadius: 60 });
 let plainLayer = L.layerGroup();
 map.addLayer(clusterLayer);
